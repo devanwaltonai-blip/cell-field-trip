@@ -23,18 +23,47 @@ const exe = given ?? (mac
   : path.join(work, "win-unpacked", "Cell Field Trip.exe"));
 if (!fs.existsSync(exe)) { console.error(`No packaged app at ${exe}. Run "npm run dist" first.`); process.exit(1); }
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), "cell-field-trip-smoke-"));
 console.log(`Checking ${exe}`);
-const started = Date.now();
-const app = spawn(exe, ["--drive", path.join(root, "scripts", "drive", "smoke.cjs"), "--mute", `--out=${path.join(profile, "shots")}`, `--user-data-dir=${profile}`], { stdio: ["ignore", "pipe", "inherit"] });
-let said = "";
-app.stdout.on("data", (chunk) => { said += chunk; process.stdout.write(chunk); });
-const giveUp = setTimeout(() => { console.error("  FAIL  the app did not finish within 15 minutes"); app.kill(); }, 15 * 60 * 1000);
-app.on("error", (error) => { console.error(`  FAIL  the app could not be started: ${error.message}`); process.exit(1); });
-app.on("exit", (code) => {
-  clearTimeout(giveUp);
-  try { fs.rmSync(profile, { recursive: true, force: true }); } catch {}
-  const ok = code === 0 && /"ok": true/.test(said);
-  console.log(ok ? `  ok    one whole game played in the packaged app (${Math.round((Date.now() - started) / 1000)} s)` : `  FAIL  the packaged app did not get through a game (exit code ${code})`);
-  process.exit(ok ? 0 : 1);
-});
+
+// Some test machines have no graphics chip the app can use (GitHub's Intel Macs are virtual machines
+// without one). There the first try ends with "Error creating WebGL context", and the game is tried
+// again with the graphics drawn in software, which is slow but shows that everything else works.
+const ways = [
+  { name: "this computer's own graphics", switches: [] },
+  { name: "software graphics (SwiftShader)", switches: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
+  { name: "software graphics (OpenGL)", switches: ["--use-angle=gl"] },
+];
+
+function play(way) {
+  return new Promise((resolve) => {
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), "cell-field-trip-smoke-"));
+    const started = Date.now();
+    const app = spawn(exe, ["--drive", path.join(root, "scripts", "drive", "smoke.cjs"), "--mute", `--out=${path.join(profile, "shots")}`, `--user-data-dir=${profile}`, ...way.switches], { stdio: ["ignore", "pipe", "pipe"] });
+    let said = "";
+    app.stdout.on("data", (chunk) => { said += chunk; process.stdout.write(chunk); });
+    app.stderr.on("data", (chunk) => { said += chunk; process.stderr.write(chunk); });
+    const giveUp = setTimeout(() => { console.error("  FAIL  the app did not finish within 15 minutes"); app.kill(); }, 15 * 60 * 1000);
+    app.on("error", (error) => { clearTimeout(giveUp); console.error(`  FAIL  the app could not be started: ${error.message}`); resolve({ ok: false, code: -1, noGraphics: false, seconds: 0 }); });
+    app.on("exit", (code) => {
+      clearTimeout(giveUp);
+      try { fs.rmSync(profile, { recursive: true, force: true }); } catch {}
+      resolve({ ok: code === 0 && /"ok": true/.test(said), code, noGraphics: /Error creating WebGL context|could not start 3D graphics/.test(said), seconds: Math.round((Date.now() - started) / 1000) });
+    });
+  });
+}
+
+let passed = false;
+for (const way of ways) {
+  if (way.switches.length) console.log(`
+  This computer could not start 3D graphics. Trying again with ${way.name}.
+`);
+  const result = await play(way);
+  if (result.ok) {
+    console.log(`  ok    one whole game played in the packaged app, with ${way.name} (${result.seconds} s)`);
+    passed = true;
+    break;
+  }
+  console.log(`  FAIL  the packaged app did not get through a game with ${way.name} (exit code ${result.code})`);
+  if (!result.noGraphics) break;
+}
+process.exit(passed ? 0 : 1);
