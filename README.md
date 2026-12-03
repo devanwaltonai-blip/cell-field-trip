@@ -4,7 +4,9 @@
 
 Students ride a tiny submarine through a living animal cell, photograph its organelles, and then use those photos to teach a robot named Pip to tell the parts of a cell apart. Pip really learns: it trains a small neural network on the student's own pictures, on the student's own computer, and then sits a test on pictures it has never seen. Good photos and careful labels make a smart robot. Blurry photos and wrong labels do not.
 
-It is a desktop app, built and tested on Windows 11; it is made to run on macOS and Linux too, but has not been tried there yet. It runs offline, has no accounts, and sends nothing anywhere.
+It is a free desktop app for Windows and Mac. It runs offline, has no accounts, and sends nothing anywhere.
+
+**[Website and downloads](https://devanwaltonai-blip.github.io/cell-field-trip/)** · [Latest release](https://github.com/devanwaltonai-blip/cell-field-trip/releases/latest)
 
 [![Cell Field Trip: the submarine inside the cell, in front of a mitochondrion](docs/media/how-to-play-poster.jpg)](docs/media/how-to-play.mp4)
 
@@ -21,7 +23,19 @@ It is a desktop app, built and tested on Windows 11; it is made to run on macOS 
 
 One game takes about eight to ten minutes: three for the trip and the rest in the lab.
 
-## Quick start
+## Get the game
+
+Download it from the **[website](https://devanwaltonai-blip.github.io/cell-field-trip/#download)**, or straight from the [latest release](https://github.com/devanwaltonai-blip/cell-field-trip/releases/latest):
+
+| Computer | File |
+|---|---|
+| Windows 10 or 11 | `CellFieldTrip-Windows.zip`: unzip it and open **Cell Field Trip** |
+| Mac with an Apple chip (M1 or newer), macOS 13 or newer | `CellFieldTrip-Mac-AppleChip.dmg` |
+| Mac with an Intel chip, macOS 13 or newer | `CellFieldTrip-Mac-Intel.dmg` |
+
+The game was built and played on Windows 11. Each Mac download is opened on one of GitHub's Macs and plays one whole game there before it is published, but no person has tried it on a Mac yet. The [installation guide](docs/INSTALL.md) has the steps, what Windows and macOS ask the first time, and what to check on school computers.
+
+## Run it from the source
 
 You need [Node.js](https://nodejs.org) 22.12 or newer.
 
@@ -32,13 +46,6 @@ npm install
 npm start
 ```
 
-For a classroom, build a folder that runs by double-click and copy it to each computer, so nothing has to be installed on them:
-
-```
-npm run portable
-```
-
-The [installation guide](docs/INSTALL.md) has the details, what to check on school computers, and what to do when something goes wrong.
 
 ## For teachers
 
@@ -66,8 +73,13 @@ Pip works the way [Teachable Machine](https://teachablemachine.withgoogle.com/) 
 npm start            # build the page and open the app
 npm run dev          # the same, unminified, with source maps (F12 opens the tools)
 npm run typecheck    # check the TypeScript
-npm run portable     # make the double-click folder in dist/
+npm run dist         # package the download for this kind of computer, into release/
+npm run smoke        # start the packaged app and play one whole game in it
+npm run portable     # make a double-click folder in dist/ without packaging tools
+npm run icon         # draw the app icons again
 ```
+
+Pushing a tag such as `v1.0.1` (matching the version in `package.json`) builds the Windows and Mac downloads on GitHub's computers, plays a game in each, and publishes them as a release ([the workflow](.github/workflows/build.yml)).
 
 The game is a web page (TypeScript, three.js and TensorFlow.js, bundled by esbuild from `src/web` into `web/`) shown in an Electron window by `main.cjs`. The page is served from the computer itself and its content security policy allows no outside connections.
 
@@ -79,6 +91,7 @@ The game is a web page (TypeScript, three.js and TensorFlow.js, bundled by esbui
 | `src/public` | The page shell, the fonts and the vision model |
 | `scripts/drive` | Scripted play-throughs used for testing: `npx electron . --drive scripts/drive/play.cjs` |
 | `video` | How the overview video is made: gameplay filmed from the real game, cut with Remotion (see [video/README.md](video/README.md)) |
+| `docs` | The guides, and the [website](https://devanwaltonai-blip.github.io/cell-field-trip/) (`docs/index.html`, served by GitHub Pages) |
 
 ## Credits
 
@@ -86,5 +99,6 @@ The game is a web page (TypeScript, three.js and TensorFlow.js, bundled by esbui
 - Fonts: [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) and [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), both under the SIL Open Font License (the license texts are in `src/public/fonts`).
 - Built with [three.js](https://threejs.org), [TensorFlow.js](https://www.tensorflow.org/js), [Electron](https://www.electronjs.org) and [esbuild](https://esbuild.github.io).
 - The video is cut with [Remotion](https://www.remotion.dev) and narrated with computer-generated voices from [ElevenLabs](https://elevenlabs.io).
+- Versions and licenses of everything inside the downloads are in the [third-party notices](THIRD-PARTY-NOTICES.md).
 
 Next Generation Science Standards is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this product, and do not endorse it.

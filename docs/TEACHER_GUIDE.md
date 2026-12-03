@@ -14,7 +14,7 @@ Grades 6 to 8 · two class periods, with an optional third · one computer for e
 | **Also good for** | A first lesson on how machines learn from data, and why the quality of the data matters. |
 | **One game** | 8 to 10 minutes: 3 for the trip, the rest in the lab. Students can play two or three times in a period. |
 | **Reading level** | Short on-screen sentences in plain language. Every organelle is described by what it looks like before it is named. |
-| **Set-up** | [Installation guide](INSTALL.md). Copy one folder to each computer. No accounts, no internet. |
+| **Set-up** | Download it from the [website](https://devanwaltonai-blip.github.io/cell-field-trip/#download) and follow the [installation guide](INSTALL.md). No accounts, and no internet once it is on the computer. |
 | **How to play** | [How to play](HOW_TO_PLAY.md), with a [two-minute video](media/how-to-play.mp4) you can show the class. |
 
 ## Why a game about photographing cells
@@ -57,7 +57,7 @@ The lab is a small, honest machine learning experiment, so the game can also ser
 ## Before the lesson
 
 - [ ] Install the game on your own computer and play it once all the way through ([installation guide](INSTALL.md)).
-- [ ] Make the portable folder and copy it to the student computers. **Try it on one student computer first.** The game has not been tested on low-powered laptops; if the picture stutters, set **Picture: Low** on the title screen.
+- [ ] Put the game on the student computers: on Windows, copy the unzipped folder to each one; on a Mac, copy the downloaded file and install it on each. **Try it on one student computer first.** The game has not been tested on low-powered laptops; if the picture stutters, set **Picture: Low** on the title screen.
 - [ ] Mice, if you have them. Aiming and zooming with a trackpad works but is harder. The arrow keys and **Q**/**E** also work.
 - [ ] Headphones, or have students press **M** to turn the sound off.
 - [ ] Print the [field notes sheet](#field-notes-sheet), one per student.

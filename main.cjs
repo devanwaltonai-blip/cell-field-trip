@@ -12,7 +12,7 @@
     electron . --drive <script.cjs> --film [--size=1920x1080] [--zoom=1.5]
                                                     a scripted play-through that is filmed frame by frame
 */
-const { app, BrowserWindow, Menu, protocol, net, shell } = require("electron");
+const { app, BrowserWindow, Menu, dialog, protocol, net, shell } = require("electron");
 const path = require("node:path");
 const fs = require("node:fs");
 const { pathToFileURL } = require("node:url");
@@ -53,6 +53,7 @@ function createWindow() {
     backgroundColor: "#0c2233",
     autoHideMenuBar: true,
     title: "Cell Field Trip",
+    icon: path.join(ROOT, "build", "icon.png"),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -61,7 +62,11 @@ function createWindow() {
       ...(FILM ? { zoomFactor: FILM_ZOOM } : {}),
     },
   });
-  win.once("ready-to-show", () => (DRIVE ? win.showInactive() : win.show()));
+  win.once("ready-to-show", () => {
+    if (DRIVE) return win.showInactive();
+    win.show();
+    setTimeout(offerShortcuts, 1500);
+  });
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:/.test(url)) void shell.openExternal(url);
     return { action: "deny" };
@@ -77,6 +82,44 @@ function createWindow() {
   void win.loadURL(`app://cell/index.html${QUERY || DRIVE ? `?${[QUERY, DRIVE ? "driven" : ""].filter(Boolean).join("&")}` : ""}`);
   win.on("closed", () => { win = null; });
   if (DRIVE) void drive(win);
+}
+
+/**
+ * The Windows download has no installer, so the first time the app runs from a new place it offers
+ * to add itself to the desktop and the Start menu.
+ */
+function addShortcuts() {
+  const places = [app.getPath("desktop"), path.join(app.getPath("appData"), "Microsoft", "Windows", "Start Menu", "Programs")];
+  for (const folder of places) {
+    const link = path.join(folder, "Cell Field Trip.lnk");
+    shell.writeShortcutLink(link, fs.existsSync(link) ? "replace" : "create", {
+      target: process.execPath,
+      cwd: path.dirname(process.execPath),
+      description: "Cell Field Trip",
+      icon: path.join(ROOT, "build", "icon.ico"),
+      iconIndex: 0,
+      appUserModelId: "app.cellfieldtrip.desktop",
+    });
+  }
+}
+async function offerShortcuts() {
+  if (!app.isPackaged || process.platform !== "win32" || !win || process.env.CFT_NO_PROMPTS) return;
+  const note = path.join(app.getPath("userData"), "shortcuts.json");
+  try {
+    // Asked already for this copy of the app.
+    if (JSON.parse(fs.readFileSync(note, "utf8")).target === process.execPath) return;
+  } catch {}
+  const { response } = await dialog.showMessageBox(win, {
+    type: "question",
+    title: "Cell Field Trip",
+    message: "Add Cell Field Trip to the desktop and Start menu?",
+    detail: "That makes it easy to open next time. You can delete the shortcuts whenever you like.",
+    buttons: ["Add shortcuts", "Not now"],
+    defaultId: 0,
+    cancelId: 1,
+  });
+  if (response === 0) addShortcuts();
+  try { fs.writeFileSync(note, JSON.stringify({ target: process.execPath })); } catch {}
 }
 
 /** Scripted play-through: the script gets helpers to run code in the page and save screenshots. */

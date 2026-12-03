@@ -42,6 +42,9 @@ await fs.rm(path.join(path.dirname(app), "default_app.asar"), { force: true });
 await fs.mkdir(app, { recursive: true });
 await fs.cp(path.join(root, "web"), path.join(app, "web"), { recursive: true });
 await fs.copyFile(path.join(root, "main.cjs"), path.join(app, "main.cjs"));
+// the window's icon, and the one a desktop shortcut gets
+await fs.mkdir(path.join(app, "build"), { recursive: true });
+for (const icon of ["icon.png", "icon.ico"]) if (existsSync(path.join(root, "build", icon))) await fs.copyFile(path.join(root, "build", icon), path.join(app, "build", icon));
 const pkg = JSON.parse(await fs.readFile(path.join(root, "package.json"), "utf8"));
 await fs.writeFile(path.join(app, "package.json"), JSON.stringify({ name: pkg.name, productName: pkg.productName, version: pkg.version, description: pkg.description, main: pkg.main }, null, 2));
 await fs.writeFile(path.join(out, "READ ME FIRST.txt"), [

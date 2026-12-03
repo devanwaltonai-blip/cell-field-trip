@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# The vision model must arrive byte for byte.
+src/public/model/** -text
+*.png binary
+*.ico binary
+*.jpg binary
+*.mp4 binary
+*.mp3 binary
+*.ttf binary
+*.bin binary

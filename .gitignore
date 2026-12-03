@@ -15,3 +15,9 @@ Thumbs.db
 /video/node_modules/
 /video/public/clips/
 /video/work/
+
+# The finished downloads made by "npm run dist"
+/release/
+
+# Local preview settings for Claude Code
+/.claude/

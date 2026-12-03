@@ -1,8 +1,8 @@
 {
   "name": "cell-field-trip",
   "productName": "Cell Field Trip",
-  "version": "0.1.0",
-  "description": "Ride a tiny submarine through a living cell, photograph its organelles, and teach your robot friend to recognise them.",
+  "version": "1.0.0",
+  "description": "Ride a tiny submarine through a living cell, photograph its organelles, and teach your robot friend to recognize them.",
   "author": "Devan Experiments",
   "private": true,
   "main": "main.cjs",
@@ -10,17 +10,60 @@
     "build": "node scripts/build.mjs",
     "start": "node scripts/build.mjs && electron .",
     "dev": "node scripts/build.mjs --debug && electron .",
-    "portable": "node scripts/portable.mjs",
     "typecheck": "tsc --noEmit -p src/web",
+    "icon": "electron scripts/make-icon.cjs",
+    "dist": "node scripts/build.mjs && node scripts/dist.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "portable": "node scripts/portable.mjs",
     "film": "node scripts/build.mjs && electron . --drive video/capture.cjs --film --mute"
   },
   "devDependencies": {
     "@tensorflow/tfjs": "4.22.0",
     "@types/three": "0.180.0",
     "electron": "45.4.1",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "three": "0.180.0",
     "typescript": "^5.6.3"
+  },
+  "build": {
+    "appId": "app.cellfieldtrip.desktop",
+    "productName": "Cell Field Trip",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "package.json",
+      "build/icon.png",
+      "build/icon.ico",
+      "build/icon-mac.png",
+      "web/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "artifactName": "CellFieldTrip-${version}-win-${arch}.${ext}",
+      "signExecutable": false
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon-mac.png",
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "CellFieldTrip-${version}-mac-${arch}.${ext}",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "identity": "-"
+    },
+    "dmg": {
+      "title": "Cell Field Trip",
+      "artifactName": "CellFieldTrip-${version}-mac-${arch}.${ext}"
+    }
   },
   "overrides": {
     "@electron-internal/extract-zip": "1.0.8"

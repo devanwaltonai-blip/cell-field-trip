@@ -38,6 +38,12 @@
    npm run poster     # write ../docs/media/how-to-play-poster.jpg
    ```
 
+4. **Clips for the website.** The six short looping clips on the [website](https://devanwaltonai-blip.github.io/cell-field-trip/) (`docs/media/loop-*.mp4`) are stretches of the same `ride.mp4` and `lab.mp4`, scaled to 960 × 540 with no sound. For example, the first one is frames 440 to 660 of the trip:
+
+   ```
+   node node_modules/@remotion/cli/remotion-cli.js ffmpeg -ss 14.667 -i public/clips/ride.mp4 -frames:v 220 -vf scale=960:540 -an -c:v libx264 -crf 31 -movflags +faststart ../docs/media/loop-photo.mp4
+   ```
+
 The trip is not the same twice (the scripted player reacts to where things are), so after filming again, the frame numbers in `src/timeline.ts` need checking against the new `src/marks.json`.
 
 ## The narration

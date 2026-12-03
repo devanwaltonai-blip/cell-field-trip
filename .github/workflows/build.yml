@@ -1,0 +1,136 @@
+name: Build
+
+# On every push to main that changes the game: build the Windows and Mac downloads on GitHub's own
+# Windows and Mac computers, then start each packaged app and play one short game in it
+# (scripts/smoke.mjs).
+#
+# Pushing a tag such as v1.0.1 does all of that and then publishes the three downloads as a GitHub
+# Release, which is where the download buttons on the website point. Nothing is signed with a paid
+# certificate; docs/INSTALL.md says what Windows and macOS ask because of that.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore:
+      - 'docs/**'
+      - 'video/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            file: CellFieldTrip-Windows.zip
+          - name: Mac (Apple chip)
+            os: macos-latest
+            file: CellFieldTrip-Mac-AppleChip.dmg
+          - name: Mac (Intel)
+            os: macos-15-intel
+            file: CellFieldTrip-Mac-Intel.dmg
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Versions
+        shell: bash
+        run: |
+          node --version
+          npm --version
+          uname -a
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the TypeScript
+        run: npm run typecheck
+
+      - name: Build the download
+        run: npm run dist
+
+      - name: Start the packaged app and play a game in it
+        run: npm run smoke
+
+      - name: Open the disk image and check the app inside (Mac)
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach "release/${{ matrix.file }}" -nobrowse -readonly -mountpoint "$RUNNER_TEMP/cft-dmg"
+          ls -la "$RUNNER_TEMP/cft-dmg"
+          codesign --verify --deep --strict --verbose=2 "$RUNNER_TEMP/cft-dmg/Cell Field Trip.app"
+          codesign --display --verbose=2 "$RUNNER_TEMP/cft-dmg/Cell Field Trip.app" 2>&1 | head -20
+          file "$RUNNER_TEMP/cft-dmg/Cell Field Trip.app/Contents/MacOS/Cell Field Trip"
+          hdiutil detach "$RUNNER_TEMP/cft-dmg"
+
+      - name: Size and checksum
+        shell: bash
+        run: |
+          ls -l release
+          cd release && (sha256sum "${{ matrix.file }}" || shasum -a 256 "${{ matrix.file }}")
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.file }}
+          path: release/${{ matrix.file }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  release:
+    name: Publish the release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # to create the release
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The tag must match package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $VERSION in package.json"
+            exit 1
+          fi
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Checksums
+        run: |
+          cd release
+          ls -l
+          sha256sum CellFieldTrip-Windows.zip CellFieldTrip-Mac-AppleChip.dmg CellFieldTrip-Mac-Intel.dmg | tee SHA256SUMS.txt
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed "s/{{version}}/$VERSION/g" .github/RELEASE_NOTES.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" \
+            release/CellFieldTrip-Windows.zip \
+            release/CellFieldTrip-Mac-AppleChip.dmg \
+            release/CellFieldTrip-Mac-Intel.dmg \
+            release/SHA256SUMS.txt \
+            --verify-tag --title "Cell Field Trip $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
