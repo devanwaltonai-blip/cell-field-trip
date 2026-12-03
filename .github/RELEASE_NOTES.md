@@ -20,6 +20,6 @@ A two-minute overview video, how to play, and a teacher's guide for NGSS MS-LS1-
 **Good to know**
 
 - These builds are not signed with a paid certificate, which is why macOS asks before opening it and why Windows gets a zip rather than an installer.
-- Every download is started on GitHub's own Windows and Mac computers and plays one whole game there before it is published. (GitHub’s Intel Macs have no graphics chip, so that one is played with the picture drawn in software.) The Mac builds have not yet been tried on a real Mac in a classroom. Please report anything odd under Issues.
+- Before they are published, the Windows and Apple-chip Mac downloads are started on GitHub's own computers and play one whole game there. The Intel Mac download is only checked to open, because GitHub's Intel Macs cannot draw 3D graphics. No person has tried either Mac build on a real Mac yet. Please report anything odd under Issues.
 - The game makes no network connections and uses no camera or microphone.
 - `SHA256SUMS.txt` lets IT staff confirm a download arrived intact.

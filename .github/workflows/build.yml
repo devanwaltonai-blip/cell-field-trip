@@ -4,6 +4,10 @@ name: Build
 # Windows and Mac computers, then start each packaged app and play one short game in it
 # (scripts/smoke.mjs).
 #
+# GitHub's Intel Macs are virtual machines that cannot draw 3D graphics in any way the app can use,
+# so no game can be played there. For that one download the check is only that the app opens and
+# runs its page; the run's summary says so each time.
+#
 # Pushing a tag such as v1.0.1 does all of that and then publishes the three downloads as a GitHub
 # Release, which is where the download buttons on the website point. Nothing is signed with a paid
 # certificate; docs/INSTALL.md says what Windows and macOS ask because of that.
@@ -39,6 +43,7 @@ jobs:
           - name: Mac (Intel)
             os: macos-15-intel
             file: CellFieldTrip-Mac-Intel.dmg
+            open-only: '1'
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
     steps:
@@ -66,6 +71,8 @@ jobs:
         run: npm run dist
 
       - name: Start the packaged app and play a game in it
+        env:
+          CFT_SMOKE_OPEN_ONLY: ${{ matrix.open-only }}
         run: npm run smoke
 
       - name: Open the disk image and check the app inside (Mac)

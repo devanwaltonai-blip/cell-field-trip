@@ -18,7 +18,7 @@ Once it is on a computer, the game never goes online. There are no accounts and 
 | Sound | Headphones if you can, or play with the sound off (the **M** key). |
 | Disk space | About 400 MB once it is unzipped or installed. |
 
-The game was built and played on a Windows 11 desktop with a dedicated graphics card. It lowers its own picture quality when a computer cannot keep up, and there is a Low setting on the title screen, but it has not been tried on low-powered school laptops. Each Mac download is opened on one of GitHub's Macs and plays one whole game there before it is published, but no person has tried it on a Mac yet. **Try it on one of your classroom computers before the lesson.**
+The game was built and played on a Windows 11 desktop with a dedicated graphics card. It lowers its own picture quality when a computer cannot keep up, and there is a Low setting on the title screen, but it has not been tried on low-powered school laptops. The Mac downloads are checked on GitHub's Macs before they are published: the Apple-chip one plays one whole game there, and the Intel one is only checked to open, because GitHub's Intel Macs cannot draw 3D graphics. No person has tried either on a real Mac yet. **Try it on one of your classroom computers before the lesson.**
 
 ## Download it
 

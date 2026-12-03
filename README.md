@@ -33,7 +33,7 @@ Download it from the **[website](https://devanwaltonai-blip.github.io/cell-field
 | Mac with an Apple chip (M1 or newer), macOS 13 or newer | `CellFieldTrip-Mac-AppleChip.dmg` |
 | Mac with an Intel chip, macOS 13 or newer | `CellFieldTrip-Mac-Intel.dmg` |
 
-The game was built and played on Windows 11. Each Mac download is opened on one of GitHub's Macs and plays one whole game there before it is published, but no person has tried it on a Mac yet. The [installation guide](docs/INSTALL.md) has the steps, what Windows and macOS ask the first time, and what to check on school computers.
+The game was built and played on Windows 11. The Mac downloads are checked on GitHub's Macs before they are published: the Apple-chip one plays one whole game there, and the Intel one is only checked to open, because GitHub's Intel Macs cannot draw 3D graphics. No person has tried either on a real Mac yet. The [installation guide](docs/INSTALL.md) has the steps, what Windows and macOS ask the first time, and what to check on school computers.
 
 ## Run it from the source
 
