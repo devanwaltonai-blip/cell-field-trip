@@ -1,0 +1,21 @@
+{
+  "name": "cell-field-trip-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The how-to-play video for Cell Field Trip, made with Remotion from footage of the real game.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts HowToPlay ../docs/media/how-to-play.mp4",
+    "poster": "remotion still src/index.ts Poster ../docs/media/how-to-play-poster.jpg --image-format=jpeg"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

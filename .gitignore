@@ -1,0 +1,17 @@
+/node_modules/
+/dist/
+
+# Built from src/ by "npm run build"
+/web/
+
+# Screenshots from scripted play-throughs
+/shots/
+
+.DS_Store
+Thumbs.db
+
+# The overview video: its own dependencies, the big clips it is cut from (made again by
+# video/encode.mjs), and scratch files
+/video/node_modules/
+/video/public/clips/
+/video/work/

@@ -1,0 +1,535 @@
+{
+ "fps": 30,
+ "every": 1,
+ "takes": {
+  "title": {
+   "frames": 645,
+   "marks": [
+    {
+     "name": "brief",
+     "frame": 270
+    },
+    {
+     "name": "brief2",
+     "frame": 504
+    },
+    {
+     "name": "brief3",
+     "frame": 600
+    }
+   ]
+  },
+  "ride": {
+   "frames": 5600,
+   "marks": [
+    {
+     "name": "launch",
+     "frame": 0
+    },
+    {
+     "name": "inside",
+     "frame": 364
+    },
+    {
+     "name": "lesson",
+     "frame": 466
+    },
+    {
+     "name": "aim:mito",
+     "frame": 466
+    },
+    {
+     "name": "shot:mito",
+     "frame": 544,
+     "got": "mito",
+     "total": 1647,
+     "fill": 0.326
+    },
+    {
+     "name": "sugar",
+     "frame": 622
+    },
+    {
+     "name": "toss",
+     "frame": 661
+    },
+    {
+     "name": "toss",
+     "frame": 690
+    },
+    {
+     "name": "toss",
+     "frame": 719
+    },
+    {
+     "name": "aim:mito",
+     "frame": 763
+    },
+    {
+     "name": "shot:mito",
+     "frame": 799,
+     "got": "mito",
+     "total": 1236,
+     "fill": 0.372
+    },
+    {
+     "name": "aim:rougher",
+     "frame": 871
+    },
+    {
+     "name": "shot:rougher",
+     "frame": 928,
+     "got": "rougher",
+     "total": 1154,
+     "fill": 0.419
+    },
+    {
+     "name": "convoy",
+     "frame": 973
+    },
+    {
+     "name": "aim:smoother",
+     "frame": 1099
+    },
+    {
+     "name": "shot:smoother",
+     "frame": 1146,
+     "got": "smoother",
+     "total": 1221,
+     "fill": 0.476
+    },
+    {
+     "name": "aim:vacuole",
+     "frame": 1191
+    },
+    {
+     "name": "shot:vacuole",
+     "frame": 1235,
+     "got": "vacuole",
+     "total": 1283,
+     "fill": 0.387
+    },
+    {
+     "name": "ping",
+     "frame": 1385
+    },
+    {
+     "name": "aim:lysosome",
+     "frame": 1469
+    },
+    {
+     "name": "shot:lysosome",
+     "frame": 1515,
+     "got": "lysosome",
+     "total": 1279,
+     "fill": 0.436
+    },
+    {
+     "name": "chase",
+     "frame": 1605
+    },
+    {
+     "name": "aim:lysosome",
+     "frame": 1713
+    },
+    {
+     "name": "shot:lysosome",
+     "frame": 1749,
+     "got": "lysosome",
+     "total": 1396,
+     "fill": 0.452
+    },
+    {
+     "name": "aim:golgi",
+     "frame": 1827
+    },
+    {
+     "name": "shot:golgi",
+     "frame": 1879,
+     "got": "golgi",
+     "total": 1285,
+     "fill": 0.302
+    },
+    {
+     "name": "nucleus",
+     "frame": 1939
+    },
+    {
+     "name": "aim:nucleus",
+     "frame": 1939
+    },
+    {
+     "name": "shot:nucleus",
+     "frame": 1999,
+     "got": "nucleus",
+     "total": 1661,
+     "fill": 0.311
+    },
+    {
+     "name": "aim:nucleus",
+     "frame": 2065
+    },
+    {
+     "name": "shot:nucleus",
+     "frame": 2101,
+     "got": "nucleus",
+     "total": 976,
+     "fill": 0.366
+    },
+    {
+     "name": "aim:nucleus",
+     "frame": 2146
+    },
+    {
+     "name": "shot:nucleus",
+     "frame": 2182,
+     "got": "nucleus",
+     "total": 990,
+     "fill": 0.413
+    },
+    {
+     "name": "aim:rougher",
+     "frame": 2227
+    },
+    {
+     "name": "shot:rougher",
+     "frame": 2282,
+     "got": "rougher",
+     "total": 979,
+     "fill": 0.365
+    },
+    {
+     "name": "aim:centriole",
+     "frame": 2327
+    },
+    {
+     "name": "shot:centriole",
+     "frame": 2377,
+     "got": "centriole",
+     "total": 1272,
+     "fill": 0.267
+    },
+    {
+     "name": "aim:centriole",
+     "frame": 2422
+    },
+    {
+     "name": "shot:centriole",
+     "frame": 2458,
+     "got": "centriole",
+     "total": 973,
+     "fill": 0.287
+    },
+    {
+     "name": "aim:golgi",
+     "frame": 2503
+    },
+    {
+     "name": "shot:golgi",
+     "frame": 2539,
+     "got": "golgi",
+     "total": 1018,
+     "fill": 0.248
+    },
+    {
+     "name": "aster",
+     "frame": 2584
+    },
+    {
+     "name": "aim:centriole",
+     "frame": 2662
+    },
+    {
+     "name": "shot:centriole",
+     "frame": 2704,
+     "got": "centriole",
+     "total": 1229,
+     "fill": 0.411
+    },
+    {
+     "name": "aim:smoother",
+     "frame": 2818
+    },
+    {
+     "name": "shot:smoother",
+     "frame": 2873,
+     "got": "smoother",
+     "total": 965,
+     "fill": 0.263
+    },
+    {
+     "name": "volley",
+     "frame": 2918
+    },
+    {
+     "name": "aim:golgi",
+     "frame": 3014
+    },
+    {
+     "name": "shot:golgi",
+     "frame": 3068,
+     "got": "golgi",
+     "total": 1356,
+     "fill": 0.314
+    },
+    {
+     "name": "aim:smoother",
+     "frame": 3122
+    },
+    {
+     "name": "shot:smoother",
+     "frame": 3170,
+     "got": "smoother",
+     "total": 943,
+     "fill": 0.406
+    },
+    {
+     "name": "aim:rougher",
+     "frame": 3290
+    },
+    {
+     "name": "shot:rougher",
+     "frame": 3337,
+     "got": "rougher",
+     "total": 947,
+     "fill": 0.313
+    },
+    {
+     "name": "split",
+     "frame": 3487
+    },
+    {
+     "name": "aim:mito",
+     "frame": 3616
+    },
+    {
+     "name": "shot:mito",
+     "frame": 3652,
+     "got": "mito",
+     "total": 1263,
+     "fill": 0.366
+    },
+    {
+     "name": "aim:vacuole",
+     "frame": 3847
+    },
+    {
+     "name": "shot:vacuole",
+     "frame": 3895,
+     "got": "vacuole",
+     "total": 982,
+     "fill": 0.356
+    },
+    {
+     "name": "current",
+     "frame": 4465
+    },
+    {
+     "name": "overlook",
+     "frame": 4765
+    },
+    {
+     "name": "wave",
+     "frame": 4882
+    },
+    {
+     "name": "aim:vacuole",
+     "frame": 4978
+    },
+    {
+     "name": "shot:vacuole",
+     "frame": 5030,
+     "got": "vacuole",
+     "total": 1384,
+     "fill": 0.426
+    },
+    {
+     "name": "aim:mito",
+     "frame": 5150
+    },
+    {
+     "name": "shot:mito",
+     "frame": 5193,
+     "got": "mito",
+     "total": 834,
+     "fill": 0.359
+    },
+    {
+     "name": "exit",
+     "frame": 5343
+    },
+    {
+     "name": "ending",
+     "frame": 5548
+    },
+    {
+     "name": "lab",
+     "frame": 5600
+    }
+   ]
+  },
+  "lab": {
+   "frames": 2425,
+   "marks": [
+    {
+     "name": "album",
+     "frame": 0
+    },
+    {
+     "name": "sort",
+     "frame": 135
+    },
+    {
+     "name": "fed",
+     "frame": 213
+    },
+    {
+     "name": "fed",
+     "frame": 248
+    },
+    {
+     "name": "fed",
+     "frame": 283
+    },
+    {
+     "name": "fed",
+     "frame": 318
+    },
+    {
+     "name": "fed",
+     "frame": 353
+    },
+    {
+     "name": "fed",
+     "frame": 371
+    },
+    {
+     "name": "fed",
+     "frame": 389
+    },
+    {
+     "name": "fed",
+     "frame": 407
+    },
+    {
+     "name": "fed",
+     "frame": 425
+    },
+    {
+     "name": "fed",
+     "frame": 434
+    },
+    {
+     "name": "fed",
+     "frame": 443
+    },
+    {
+     "name": "fed",
+     "frame": 452
+    },
+    {
+     "name": "fed",
+     "frame": 461
+    },
+    {
+     "name": "fed",
+     "frame": 470
+    },
+    {
+     "name": "fed",
+     "frame": 479
+    },
+    {
+     "name": "fed",
+     "frame": 488
+    },
+    {
+     "name": "fed",
+     "frame": 497
+    },
+    {
+     "name": "fed",
+     "frame": 506
+    },
+    {
+     "name": "fed",
+     "frame": 515
+    },
+    {
+     "name": "fed",
+     "frame": 524
+    },
+    {
+     "name": "fed",
+     "frame": 533
+    },
+    {
+     "name": "fed",
+     "frame": 542
+    },
+    {
+     "name": "fed",
+     "frame": 551
+    },
+    {
+     "name": "fed",
+     "frame": 560
+    },
+    {
+     "name": "full",
+     "frame": 569
+    },
+    {
+     "name": "train",
+     "frame": 653
+    },
+    {
+     "name": "trained",
+     "frame": 744
+    },
+    {
+     "name": "test",
+     "frame": 834
+    },
+    {
+     "name": "report",
+     "frame": 2050
+    },
+    {
+     "name": "scroll",
+     "frame": 2230
+    }
+   ]
+  }
+ },
+ "good": {
+  "nucleus": 3,
+  "mito": 4,
+  "rougher": 3,
+  "smoother": 3,
+  "golgi": 3,
+  "lysosome": 2,
+  "centriole": 3,
+  "vacuole": 3
+ },
+ "practice": "Practice round 40 of 40Pictures it gets right: 100%",
+ "answers": [
+  "mito*>mito",
+  "lysosome*>lysosome",
+  "vacuole*>vacuole",
+  "golgi>golgi",
+  "nucleus*>nucleus",
+  "golgi*>golgi",
+  "smoother>smoother",
+  "smoother*>smoother",
+  "centriole*>centriole",
+  "lysosome>lysosome",
+  "nucleus>nucleus",
+  "mito>mito",
+  "rougher*>rougher",
+  "centriole>centriole",
+  "vacuole>vacuole",
+  "rougher>rougher"
+ ],
+ "right": "16 of 16"
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' data: blob:; worker-src 'self' blob:">
+  <title>Cell Field Trip</title>
+  <style>
+    @font-face { font-family: "Pixelify Sans"; src: url("fonts/pixelify-sans.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: "Atkinson"; src: url("fonts/atkinson.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+    /* "Pixel UI": pixel letters, but digits from Atkinson, because the pixel 2 reads as 8 and the 5 as S at small sizes. */
+    @font-face { font-family: "Pixel UI"; src: url("fonts/pixelify-sans.ttf") format("truetype"); font-weight: 400 700; font-display: swap; unicode-range: U+0-2F, U+3A-10FFFF; }
+    @font-face { font-family: "Pixel UI"; src: url("fonts/atkinson.ttf") format("truetype"); font-weight: 400 700; font-display: swap; unicode-range: U+30-39; }
+    html, body { margin: 0; height: 100%; background: #0c2233; color: #f4ead6; font-family: "Atkinson", system-ui, sans-serif; overflow: hidden; }
+    .boot { position: fixed; inset: 0; display: grid; place-items: center; font-family: "Pixelify Sans", monospace; font-size: 22px; letter-spacing: .04em; }
+  </style>
+  <link rel="stylesheet" href="./app.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body><div id="app"><p class="boot">Warming up the shrink ray…</p></div></body>
+</html>
